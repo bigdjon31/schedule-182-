@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расписание 6 классов — Лицей № 102, Ульяновск</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef3fa;
+    --text: #162032;
+    --muted: #5c6b82;
+    --border: #dce3ee;
+    --accent: #1d63ed;
+    --accent-soft: rgba(29, 99, 237, 0.1);
+    --accent-text: #ffffff;
+    --grp1-bg: #e7f0ff;
+    --grp1-fg: #1449b8;
+    --grp2-bg: #e6f7f1;
+    --grp2-fg: #0f6e52;
+    --cancel-bg: #fff0f0;
+    --cancel-fg: #c92a2a;
+    --highlight-bg: #fff3bf;
+    --shadow: 0 4px 18px rgba(22, 32, 50, 0.06);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e131d;
+    --surface: #171f2e;
+    --surface-2: #1f2a3e;
+    --text: #eef3fc;
+    --muted: #93a3bd;
+    --border: #2a374e;
+    --accent: #4c8dff;
+    --accent-soft: rgba(76, 141, 255, 0.16);
+    --accent-text: #0b111c;
+    --grp1-bg: rgba(76, 141, 255, 0.18);
+    --grp1-fg: #8ab8ff;
+    --grp2-bg: rgba(32, 201, 151, 0.16);
+    --grp2-fg: #63e6be;
+    --cancel-bg: rgba(250, 82, 82, 0.16);
+    --cancel-fg: #ff8787;
+    --highlight-bg: rgba(250, 176, 5, 0.26);
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .app {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 16px 14px 56px;
+  }
+
+  header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+  }
+
+  .btn.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .btn.active-edit {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #d97706;
+  }
+
+  .btn.danger {
+    color: var(--cancel-fg);
+    border-color: rgba(201, 42, 42, 0.35);
+    background: var(--cancel-bg);
+  }
+
+  .btn.sm {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+  }
+
+  .owner-bar {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px dashed var(--accent);
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+  }
+
+  .owner-bar.visible {
+    display: flex;
+  }
+
+  .owner-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #12b886;
+    display: inline-block;
+  }
+
+  .dot.custom {
+    background: #f59f00;
+  }
+
+  .owner-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .class-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .class-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .class-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .class-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 3px;
+    box-shadow: var(--shadow);
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 380px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 8px 34px 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.88rem;
+    outline: none;
+    box-shadow: var(--shadow);
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
+  .clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+    padding: 2px 6px;
+  }
+
+  .clear-search.visible {
+    display: block;
+  }
+
+  .day-tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: thin;
+  }
+
+  .day-tab {
+    flex: 1;
+    min-width: 108px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.15s ease;
+  }
+
+  .day-tab:hover {
+    border-color: var(--accent);
+  }
+
+  .day-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .day-tab .d-name {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .day-tab .d-date {
+    display: block;
+    font-size: 0.76rem;
+    opacity: 0.8;
+    margin-top: 1px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .day-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .day-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lesson-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .lesson-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    align-items: start;
+  }
+
+  .lesson-item.cancelled {
+    background: var(--cancel-bg);
+    border-color: rgba(201, 42, 42, 0.25);
+  }
+
+  .lesson-item.matched {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .time-col {
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lesson-num {
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+
+  .lesson-item.cancelled .lesson-num {
+    color: var(--cancel-fg);
+  }
+
+  .time-range {
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .time-end {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .info-col {
+    min-width: 0;
+  }
+
+  .subject-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .subject-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .subject-name {
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .cancelled .strike {
+    text-decoration: line-through;
+    opacity: 0.72;
+  }
+
+  .cancel-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--cancel-fg);
+    color: #ffffff;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .edit-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .meta-line {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .room-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-left: 4px;
+  }
+
+  .groups-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .group-chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    padding: 5px 9px;
+    border-radius: 8px;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .group-1 {
+    background: var(--grp1-bg);
+    color: var(--grp1-fg);
+  }
+
+  .group-2 {
+    background: var(--grp2-bg);
+    color: var(--grp2-fg);
+  }
+
+  .group-label {
+    font-weight: 700;
+  }
+
+  mark {
+    background: var(--highlight-bg);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .week-grid .day-card {
+    margin-bottom: 0;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 25, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .close-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .form-field.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+
+  textarea {
+    min-height: 180px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 6px;
+  }
+
+  .group-editor-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .group-editor-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 84px;
+    gap: 6px;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--surface);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 200;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  @media (max-width: 560px) {
+    .form-grid, .group-editor-row {
+      grid-template-columns: 1fr;
+    }
+    .lesson-item {
+      grid-template-columns: 64px 1fr;
+      gap: 9px;
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 id="siteTitle" title="Нажмите 5 раз для входа владельца">Расписание 6 классов — Лицей № 102</h1>
+        <p class="subtitle">г. Ульяновск · Неделя 30 ноября — 4 декабря · Классы 6А–6К</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="editModeBtn" type="button" style="display:none;">✏️ Редактировать</button>
+        <button class="btn" id="lockOwnerBtn" type="button" style="display:none;">🔒 Выйти</button>
+        <button class="btn" id="themeBtn" type="button" aria-label="Переключить тему">🌙 Тёмная</button>
+      </div>
+    </div>
+
+    <div class="owner-bar" id="ownerBar">
+      <div class="owner-status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Режим владельца активен</span>
+      </div>
+      <div class="owner-buttons">
+        <button class="btn sm primary" id="copyDefaultCodeBtn" type="button">📋 Копировать DEFAULT_SCHEDULE для GitHub</button>
+        <button class="btn sm" id="exportJsonBtn" type="button">📤 Экспорт / Импорт JSON</button>
+        <button class="btn sm danger" id="resetClassBtn" type="button">↺ Сбросить класс</button>
+      </div>
+    </div>
+
+    <div class="class-bar" id="classBar" role="tablist" aria-label="Выбор класса"></div>
+  </header>
+
+  <div class="controls">
+    <div class="mode-switch" role="group" aria-label="Режим отображения">
+      <button class="mode-btn active" id="modeDayBtn" type="button">По дням</button>
+      <button class="mode-btn" id="modeWeekBtn" type="button">Вся неделя</button>
+    </div>
+    <div class="search-box">
+      <input class="search-input" id="searchInput" type="search" placeholder="Поиск: предмет, учитель, кабинет..." autocomplete="off">
+      <button class="clear-search" id="clearSearchBtn" type="button" title="Очистить">✕</button>
+    </div>
+  </div>
+
+  <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Дни недели"></div>
+
+  <main id="scheduleContainer"></main>
+
+  <footer id="siteFooter">
+    Лицей № 102, г. Ульяновск · Расписание 6 классов
+  </footer>
+</div>
+
+<!-- PIN Login Modal -->
+<div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-head">
+      <h2 class="modal-title" id="pinModalTitle">Вход владельца</h2>
+      <button class="close-btn" id="closePinModal" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <form id="pinForm">
+      <div class="form-field">
+        <label for="pinInput">Введите PIN-код владельца (по умолчанию: 1026)</label>
+        <input type="password" id="pinInput" inputmode="numeric" required placeholder="••••" autocomplete="off">
+      </div>
+      <div class="modal-footer">
+        <button class="btn" type="button" id="cancelPinBtn">Отмена</button>
+        <button class="btn primary" type="submit">Войти</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Lesson Edit / Add Modal -->
+<div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="modal-title" id="lessonModalTitle">Изменить урок</h2>
+      <button class="close-btn" id="closeLessonModal" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <form id="lessonForm">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fNum">Номер урока (пусто = доп. слот)</label>
+          <input type="number" id="fNum" min="0" max="12" placeholder="например 1">
+        </div>
+        <div class="form-field">
+          <label for="fSplit">Тип урока</label>
+          <select id="fSplit">
+            <option value="single">Обычный (один учитель/каб.)</option>
+            <option value="groups">На две группы (англ. / труд)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fStart">Начало</label>
+          <input type="text" id="fStart" required placeholder="13:20">
+        </div>
+        <div class="form-field">
+          <label for="fEnd">Окончание</label>
+          <input type="text" id="fEnd" required placeholder="14:00">
+        </div>
+        <div class="form-field full">
+          <label for="fSubject">Предмет (можно вписать любой вручную)</label>
+          <input type="text" id="fSubject" list="subjectSuggestions" required placeholder="Например: ОДНКНР, Черчение, Информатика...">
+          <datalist id="subjectSuggestions">
+            <option value="Русский язык">
+            <option value="Литература">
+            <option value="Математика">
+            <option value="История">
+            <option value="Обществознание">
+            <option value="География">
+            <option value="Биология">
+            <option value="Физика">
+            <option value="Информатика">
+            <option value="Английский язык">
+            <option value="Труд (технология)">
+            <option value="Физкультура">
+            <option value="ИЗО">
+            <option value="Музыка">
+            <option value="ОДНКНР">
+            <option value="Черчение">
+            <option value="Разговоры о важном">
+            <option value="Россия — мои горизонты">
+          </datalist>
+        </div>
+
+        <div class="form-field" id="singleTeacherWrap">
+          <label for="fTeacher">Учитель</label>
+          <input type="text" id="fTeacher" placeholder="Иванова И.И.">
+        </div>
+        <div class="form-field" id="singleRoomWrap">
+          <label for="fRoom">Кабинет</label>
+          <input type="text" id="fRoom" placeholder="315">
+        </div>
+
+        <div class="form-field full" id="groupsWrap" style="display:none;">
+          <label>Группы</label>
+          <div class="group-editor-box">
+            <div class="group-editor-row">
+              <input type="text" id="g1Teacher" placeholder="Группа 1: учитель">
+              <input type="text" id="g1Label" value="Группа 1" placeholder="Название">
+              <input type="text" id="g1Room" placeholder="Каб.">
+            </div>
+            <div class="group-editor-row">
+              <input type="text" id="g2Teacher" placeholder="Группа 2: учитель">
+              <input type="text" id="g2Label" value="Группа 2" placeholder="Название">
+              <input type="text" id="g2Room" placeholder="Каб.">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field full">
+          <div class="checkbox-row">
+            <input type="checkbox" id="fCancelled">
+            <label for="fCancelled" style="margin:0;color:var(--text);">Урок отменён (зачеркнуть и пометить «Отменено»)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" type="button" id="cancelLessonBtn">Отмена</button>
+        <button class="btn primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Export / Import / Code Modal -->
+<div class="modal-backdrop" id="ioModal" role="dialog" aria-modal="true" aria-labelledby="ioModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="modal-title" id="ioModalTitle">Экспорт / Импорт данных</h2>
+      <button class="close-btn" id="closeIoModal" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <p class="subtitle" id="ioHint" style="margin-bottom:8px;"></p>
+    <textarea id="ioTextarea" spellcheck="false"></textarea>
+    <div class="modal-footer">
+      <button class="btn" type="button" id="copyJsonBtn">Копировать</button>
+      <button class="btn primary" type="button" id="applyJsonBtn">Загрузить JSON</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const OWNER_PIN = "1026";
+
+const DAYS = [
+  { id: "mon", name: "Понедельник", short: "Пн", date: "30 ноября" },
+  { id: "tue", name: "Вторник", short: "Вт", date: "1 декабря" },
+  { id: "wed", name: "Среда", short: "Ср", date: "2 декабря" },
+  { id: "thu", name: "Четверг", short: "Чт", date: "3 декабря" },
+  { id: "fri", name: "Пятница", short: "Пт", date: "4 декабря" }
+];
+
+const CLASSES = ["6А", "6Б", "6В", "6Г", "6Д", "6Е", "6Ж", "6З", "6И", "6К"];
+
+const DEFAULT_SCHEDULE = {
+  "6А": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Воронина Н.В.", room: "315" },
+      { num: 2, start: "14:10", end: "14:50", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "209" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Воронина Н.В.", room: "315" }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Воронина Н.В.", room: "108" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Мир. Общество. Человек.", teacher: "Нюкина М.П.", room: "110" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 4, start: "15:50", end: "16:30", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Панина Т.С.", room: "213" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Николаева Т.В.", room: "120" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 7, start: "18:20", end: "19:00", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" }
+    ],
+    wed: [
+      { num: null, start: "12:30", end: "13:10", subject: "История", teacher: "Кондрашкина Л.Р.", room: "306" },
+      { num: 1, start: "13:20", end: "14:00", subject: "Литература", teacher: "Панина Т.С.", room: "213" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Николаева Т.В.", room: "120" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]}
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "БСЗ" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 4, start: "15:50", end: "16:30", subject: "География", teacher: "Шаталова М.А.", room: "108" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Николаева Т.В.", room: "120" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 7, start: "18:20", end: "19:00", subject: "Литература", teacher: "Панина Т.С.", room: "213" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Музыка", teacher: "Макашова О.А.", room: "108" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Россия - мои горизонты", teacher: "Воронина Н.В.", room: "315" }
+    ]
+  },
+  "6Б": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Баландина И.А.", room: "305", cancelled: true },
+      { num: 2, start: "14:10", end: "14:50", subject: "География", teacher: "Шаталова М.А.", room: "209" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "305" },
+        { g: "Группа 2", teacher: "Барабанова Е.М.", room: "305" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Левшина Е.А.", room: "216" }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Литература", teacher: "Левшина Е.А.", room: "216" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Математика", teacher: "Буздина С.А.", room: "309" }
+    ],
+    wed: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 2, start: "14:10", end: "14:50", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Эволюц.экология", teacher: "Шаталова М.А.", room: "208" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Левшина Е.А.", room: "216" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Буздина С.А.", room: "309" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Информатика", teacher: "Тренина Е.В.", room: "205" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Баландина И.А.", room: "302" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Баландина И.А.", room: "302" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 5, start: "16:40", end: "17:20", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Россия - мои горизонты", teacher: "Баландина И.А.", room: "305" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Музыка", teacher: "Макашова О.А.", room: "108" }
+    ]
+  },
+  "6В": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Шаталова М.А.", room: "334", cancelled: true },
+      { num: 2, start: "14:10", end: "14:50", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Романова М.И.", room: "111" },
+        { g: "Группа 2", teacher: "Романова М.И.", room: "111" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Разговоры о Важном", teacher: "Шаталова М.А.", room: "209" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 7, start: "18:20", end: "19:00", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]}
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Мир. Общество. Человек.", teacher: "Нюкина М.П.", room: "110" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Романова М.И.", room: "121" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" }
+    ],
+    wed: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Романова М.И.", room: "121" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 5, start: "16:40", end: "17:20", subject: "География", teacher: "Шаталова М.А.", room: "208" },
+      { num: 6, start: "17:30", end: "18:10", subject: "История", teacher: "Фахрутдинова В.М.", room: "111" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Фахрутдинова В.М.", room: "111" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "108" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Россия - мои горизонты", teacher: "Шаталова М.А.", room: "108" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Фахрутдинова В.М.", room: "111" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 3, start: "15:00", end: "15:40", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Математика", teacher: "Корогодина Д.В.", room: "310" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Биология", teacher: "Печенкина К.А.", room: "306" }
+    ]
+  },
+  "6Г": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Музыка", teacher: "Макашова О.А.", room: "108", cancelled: true },
+      { num: 2, start: "14:10", end: "14:50", subject: "Разговоры о Важном", teacher: "Сыраева А.З.", room: "108" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Литература", teacher: "Левшина Е.А.", room: "216" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "105" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 6, start: "17:30", end: "18:10", subject: "История", teacher: "Фахрутдинова В.М.", room: "111" }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Фахрутдинова В.М.", room: "111" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Корогодина Д.В.", room: "306" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "География", teacher: "Шаталова М.А.", room: "109" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Левшина Е.А.", room: "216" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" }
+    ],
+    wed: [
+      { num: null, start: "12:30", end: "13:10", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "МГЗ" },
+      { num: 1, start: "13:20", end: "14:00", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "311" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Фахрутдинова В.М.", room: "111" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Россия - мои горизонты", teacher: "Сыраева А.З.", room: "111" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Мир. Общество. Человек.", teacher: "Нюкина М.П.", room: "110" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Корогодина Д.В.", room: "109" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "БСЗ" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Левшина Е.А.", room: "216" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Левшина Е.А.", room: "216" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Корогодина Д.В.", room: "311" }
+    ]
+  },
+  "6Д": {
+    mon: [
+      { num: null, start: "12:30", end: "13:10", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "МГЗ" },
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Брусинская Л.Д.", room: "111" },
+      { num: 2, start: "14:10", end: "14:50", subject: "История", teacher: "Мангушева И.М.", room: "305" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Ноздрина О.В.", room: "302" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "302" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панкова Л.А.", room: "310" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Панкова Л.А.", room: "310" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Ильдутов Е.А.", room: "108" }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Ноздрина О.В.", room: "316" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "109" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панкова Л.А.", room: "311" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Панкова Л.А.", room: "311" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Музыка", teacher: "Балабанова Н.А.", room: "108", cancelled: true }
+    ],
+    wed: [
+      { num: null, start: "12:30", end: "13:10", subject: "Математика", teacher: "Садурова М.А.", room: "313" },
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Мангушева И.М.", room: "106" },
+      { num: 2, start: "14:10", end: "14:50", subject: "География", teacher: "Шаталова М.А.", room: "311" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панкова Л.А.", room: "109" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Панкова Л.А.", room: "311" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "МГЗ" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Брусинская Л.Д.", room: "103" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Брусинская Л.Д.", room: "103" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Ноздрина О.В.", room: "316" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Россия - мои горизонты", teacher: "Брусинская Л.Д.", room: "109" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Панкова Л.А.", room: "109" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Садурова М.А.", room: "214" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Мангушева И.М.", room: "302" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Садурова М.А.", room: "106" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Садурова М.А.", room: "110" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панкова Л.А.", room: "313" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Панкова Л.А.", room: "313" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Мир. Общество. Человек.", teacher: "Мангушева И.М.", room: "106" }
+    ]
+  },
+  "6Е": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Краснова М.С.", room: "212" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Музыка", teacher: "Каленкова Д.М.", room: "108" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Гаранина А.С.", room: "106" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Математика", teacher: "Гаранина А.С.", room: "106" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "208" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Гаранина А.С.", room: "203" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 5, start: "16:40", end: "17:20", subject: "География", teacher: "Шаталова М.А.", room: "109" },
+      { num: 6, start: "17:30", end: "18:10", subject: "История", teacher: "Мангушева И.М.", room: "109" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" }
+    ],
+    wed: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Брусинская Л.Д.", room: "103" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Брусинская Л.Д.", room: "103" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Краснова М.С.", room: "212" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "БСЗ" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Гаранина А.С.", room: "106" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Россия - мои горизонты", teacher: "Краснова М.С.", room: "212" },
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Мангушева И.М.", room: "305" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Гаранина А.С.", room: "106" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Мир. Общество. Человек.", teacher: "Мангушева И.М.", room: "208" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 4, start: "15:50", end: "16:30", subject: "История", teacher: "Мангушева И.М.", room: "312" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 6, start: "17:30", end: "18:10", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "БСЗ" }
+    ]
+  },
+  "6Ж": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Губанова В.А.", room: "209" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "120" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Губанова В.А.", room: "311" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Губанова В.А.", room: "311" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Музыка", teacher: "Каленкова Д.М.", room: "108" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Математика", teacher: "Гаранина А.С.", room: "106" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Математика", teacher: "Гаранина А.С.", room: "106" }
+    ],
+    tue: [
+      { num: null, start: "12:30", end: "13:10", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "МГЗ" },
+      { num: 1, start: "13:20", end: "14:00", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Брусинская Л.Д.", room: "103" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Брусинская Л.Д.", room: "103" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Гаранина А.С.", room: "315" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Мангушева И.М.", room: "106" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Губанова В.А.", room: "215" }
+    ],
+    wed: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Русский язык", teacher: "Губанова В.А.", room: "109" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Мир. Общество. Человек.", teacher: "Мангушева И.М.", room: "209" },
+      { num: 3, start: "15:00", end: "15:40", subject: "География", teacher: "Шаталова М.А.", room: "311" },
+      { num: 4, start: "15:50", end: "16:30", subject: "История", teacher: "Мангушева И.М.", room: "108" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Губанова В.А.", room: "215" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Биология", teacher: "Печенкина К.А.", room: "306" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Литература", teacher: "Губанова В.А.", room: "315" },
+      { num: 2, start: "14:10", end: "14:50", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Гаранина А.С.", room: "106" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Математика", teacher: "Гаранина А.С.", room: "106" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Россия - мои горизонты", teacher: "Губанова В.А.", room: "215" },
+      { num: 6, start: "17:30", end: "18:10", subject: "История", teacher: "Мангушева И.М.", room: "111" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "МГЗ" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Русский язык", teacher: "Губанова В.А.", room: "311" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "111" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Губанова В.А.", room: "215" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Губанова В.А.", room: "215" }
+    ]
+  },
+  "6З": {
+    mon: [
+      { num: null, start: "12:30", end: "13:10", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Ноздрина О.В.", room: "208" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "БСЗ" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Краснова М.С.", room: "212", cancelled: true }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 3, start: "15:00", end: "15:40", subject: "История", teacher: "Кондрашкина Л.Р.", room: "108" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" }
+    ],
+    wed: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Николаева Т.В.", room: "120" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 4, start: "15:50", end: "16:30", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Физ-ра", teacher: "Сыраева А.З.", room: "МГЗ" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "208" },
+      { num: 7, start: "18:20", end: "19:00", subject: "География", teacher: "Шаталова М.А.", room: "208" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Николаева Т.В.", room: "120" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Россия - мои горизонты", teacher: "Ноздрина О.В.", room: "209" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "103" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Кондрашкин Б.В.", room: "103" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Литература", teacher: "Краснова М.С.", room: "212" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Воронина Н.В.", room: "315" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Николаева Т.В.", room: "120" },
+        { g: "Группа 2", teacher: "Ноздрина О.В.", room: "316" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Краснова М.С.", room: "212" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Мир. Общество. Человек.", teacher: "Нюкина М.П.", room: "110" }
+    ]
+  },
+  "6И": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Панина Т.С.", room: "213" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "БСЗ" },
+      { num: 3, start: "15:00", end: "15:40", subject: "География", teacher: "Шаталова М.А.", room: "209" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Панина Т.С.", room: "213" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Ноздрина О.В.", room: "316" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]}
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 2, start: "14:10", end: "14:50", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Ноздрина О.В.", room: "316" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" }
+    ],
+    wed: [
+      { num: null, start: "12:30", end: "13:10", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Литература", teacher: "Панина Т.С.", room: "213" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Информатика", teacher: "Тренина Е.В.", room: "203" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Ноздрина О.В.", room: "316" },
+        { g: "Группа 2", teacher: "Фролова Е.Ю.", room: "206" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 6, start: "17:30", end: "18:10", subject: "ВД ИИ", teacher: "Шебалин А.С.", room: "205" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Шебалин А.С.", room: "104" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Шебалин А.С.", room: "104" },
+        { g: "Группа 2", teacher: "Дубова О.А.", room: "102" }
+      ]},
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Панина Т.С.", room: "213" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Математика", teacher: "Буздина С.А.", room: "309" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Россия - мои горизонты", teacher: "Панина Т.С.", room: "213" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "История", teacher: "Кондрашкина Л.Р.", room: "106" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "209" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Литература", teacher: "Панина Т.С.", room: "213" },
+      { num: 4, start: "15:50", end: "16:30", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "311" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Музыка", teacher: "Макашова О.А.", room: "108" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Математика", teacher: "Буздина С.А.", room: "309" }
+    ]
+  },
+  "6К": {
+    mon: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Разговоры о Важном", teacher: "Нюкина М.П.", room: "110" },
+      { num: 2, start: "14:10", end: "14:50", subject: "История", teacher: "Нюкина М.П.", room: "110" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Романова М.И.", room: "121" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Мир. Общество. Человек.", teacher: "Нюкина М.П.", room: "110" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "МСЗ" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Губанова В.А.", room: "215" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Литература", teacher: "Губанова В.А.", room: "215" }
+    ],
+    tue: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Русский язык", teacher: "Губанова В.А.", room: "205" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Русский язык", teacher: "Губанова В.А.", room: "208" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Дубова О.А.", room: "102" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 4, start: "15:50", end: "16:30", subject: "Труд (технол)", groups: [
+        { g: "Группа 1", teacher: "Дубова О.А.", room: "102" },
+        { g: "Группа 2", teacher: "Чернышова Л.В.", room: "105" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Нюкина М.П.", room: "110" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Биология", teacher: "Печенкина К.А.", room: "306" },
+      { num: 7, start: "18:20", end: "19:00", subject: "Введение в естествознание", teacher: "Шаталова М.А.", room: "111" }
+    ],
+    wed: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Русский язык", teacher: "Губанова В.А.", room: "208" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Литература", teacher: "Губанова В.А.", room: "108" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "317" },
+        { g: "Группа 2", teacher: "Романова М.И.", room: "121" }
+      ]},
+      { num: 5, start: "16:40", end: "17:20", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Русский язык", teacher: "Губанова В.А.", room: "215" }
+    ],
+    thu: [
+      { num: 1, start: "13:20", end: "14:00", subject: "Англ.язык", groups: [
+        { g: "Группа 1", teacher: "Барабанова Е.М.", room: "305" },
+        { g: "Группа 2", teacher: "Романова М.И.", room: "121" }
+      ]},
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Корогодина Д.В.", room: "315" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Россия - мои горизонты", teacher: "Нюкина М.П.", room: "110" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Русский язык", teacher: "Губанова В.А.", room: "215" },
+      { num: 5, start: "16:40", end: "17:20", subject: "Физ-ра", teacher: "Ведмецкая Е.Ю.", room: "БСЗ" },
+      { num: 6, start: "17:30", end: "18:10", subject: "Литература", teacher: "Губанова В.А.", room: "215" }
+    ],
+    fri: [
+      { num: 1, start: "13:20", end: "14:00", subject: "География", teacher: "Шаталова М.А.", room: "209" },
+      { num: 2, start: "14:10", end: "14:50", subject: "Математика", teacher: "Корогодина Д.В.", room: "305" },
+      { num: 3, start: "15:00", end: "15:40", subject: "Математика", teacher: "Корогодина Д.В.", room: "310" },
+      { num: 4, start: "15:50", end: "16:30", subject: "Музыка", teacher: "Макашова О.А.", room: "108" },
+      { num: 5, start: "16:40", end: "17:20", subject: "История", teacher: "Нюкина М.П.", room: "110" },
+      { num: 6, start: "17:30", end: "18:10", subject: "ИЗО", teacher: "Пчелкина Ю.С.", room: "109" }
+    ]
+  }
+};
+
+const STORAGE_KEY = "l102_6_public_schedule_v1";
+const OWNER_SESSION_KEY = "l102_6_owner_auth_v1";
+
+function cloneDefault() {
+  return JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+}
+
+function loadSchedule() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed["6А"]) {
+        return { data: parsed, custom: true };
+      }
+    }
+  } catch (e) {}
+  return { data: cloneDefault(), custom: false };
+}
+
+const loaded = loadSchedule();
+const isOwnerInitially = sessionStorage.getItem(OWNER_SESSION_KEY) === "1";
+
+const state = {
+  schedule: loaded.data,
+  hasCustomChanges: loaded.custom,
+  isOwner: isOwnerInitially,
+  editMode: isOwnerInitially,
+  cls: localStorage.getItem("l102_6_cls") || "6А",
+  day: localStorage.getItem("l102_6_day") || "mon",
+  mode: localStorage.getItem("l102_6_mode") || "day",
+  search: "",
+  theme: localStorage.getItem("l102_6_theme") || "light",
+  modalDay: "mon",
+  modalIndex: null,
+  ioMode: "json",
+  secretClicks: 0,
+  secretTimer: null
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2300);
+}
+
+function persistSchedule() {
+  state.hasCustomChanges = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.schedule));
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+}
+
+function updateOwnerUi() {
+  const ownerBar = document.getElementById("ownerBar");
+  const editBtn = document.getElementById("editModeBtn");
+  const lockBtn = document.getElementById("lockOwnerBtn");
+  const dot = document.getElementById("statusDot");
+  const statusText = document.getElementById("statusText");
+
+  ownerBar.classList.toggle("visible", state.isOwner);
+  editBtn.style.display = state.isOwner ? "inline-flex" : "none";
+  lockBtn.style.display = state.isOwner ? "inline-flex" : "none";
+
+  if (state.isOwner) {
+    editBtn.classList.toggle("active-edit", state.editMode);
+    editBtn.textContent = state.editMode ? "✓ Редактор включён" : "✏️ Редактор выкл.";
+    dot.classList.toggle("custom", state.hasCustomChanges);
+    statusText.textContent = state.hasCustomChanges
+      ? "Режим владельца · Есть локальные правки"
+      : "Режим владельца · Базовое расписание";
+  } else {
+    state.editMode = false;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function highlight(text, query) {
+  const safe = escapeHtml(text);
+  if (!query) return safe;
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+  const re = new RegExp(`(${escapedQuery})`, "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+}
+
+function lessonMatches(lesson, q) {
+  if (!q) return true;
+  const hay = [
+    lesson.subject || "",
+    lesson.teacher || "",
+    lesson.room || "",
+    ...(lesson.groups || []).flatMap(x => [x.g, x.teacher, x.room])
+  ].join(" ").toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+
+function declLessons(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "урок";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "урока";
+  return "уроков";
+}
+
+function renderClassBar() {
+  const bar = document.getElementById("classBar");
+  bar.innerHTML = CLASSES.map(c => `
+    <button class="class-btn ${c === state.cls ? "active" : ""}" type="button" data-cls="${c}">${c}</button>
+  `).join("");
+  bar.querySelectorAll(".class-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.cls = btn.dataset.cls;
+      localStorage.setItem("l102_6_cls", state.cls);
+      render();
+    });
+  });
+}
+
+function renderDayTabs() {
+  const tabs = document.getElementById("dayTabs");
+  if (state.mode === "week") {
+    tabs.style.display = "none";
+    return;
+  }
+  tabs.style.display = "flex";
+  const q = state.search.trim();
+  const classData = state.schedule[state.cls] || {};
+
+  tabs.innerHTML = DAYS.map(d => {
+    const lessons = classData[d.id] || [];
+    const matchCount = q ? lessons.filter(l => lessonMatches(l, q)).length : 0;
+    const badge = q && matchCount > 0 ? ` · ${matchCount}` : "";
+    return `
+      <button class="day-tab ${d.id === state.day ? "active" : ""}" type="button" data-day="${d.id}">
+        <span class="d-name">${d.short} · ${d.name.slice(0, 3)}.${badge}</span>
+        <span class="d-date">${d.date}</span>
+      </button>
+    `;
+  }).join("");
+
+  tabs.querySelectorAll(".day-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      state.day = tab.dataset.day;
+      localStorage.setItem("l102_6_day", state.day);
+      render();
+    });
+  });
+}
+
+function renderLesson(lesson, idx, dayId, q) {
+  const matched = Boolean(q && lessonMatches(lesson, q));
+  const numLabel = (lesson.num !== null && lesson.num !== undefined) ? `${lesson.num} урок` : "Доп. слот";
+  const cancelClass = lesson.cancelled ? "cancelled" : "";
+  const matchClass = matched ? "matched" : "";
+  const strikeClass = lesson.cancelled ? "strike" : "";
+
+  let bodyHtml = "";
+  if (lesson.groups && lesson.groups.length > 0) {
+    bodyHtml = `
+      <div class="groups-box">
+        ${lesson.groups.map((grp, gIdx) => `
+          <div class="group-chip ${gIdx === 0 ? "group-1" : "group-2"}">
+            <span class="group-label">${highlight(grp.g, q)}:</span>
+            <span>${highlight(grp.teacher, q)}</span>
+            <span class="room-pill">каб. ${highlight(grp.room, q)}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="meta-line">
+        <span>${highlight(lesson.teacher || "", q)}</span>
+        <span class="room-pill">каб. ${highlight(lesson.room || "", q)}</span>
+      </div>
+    `;
+  }
+
+  const editButtonsHtml = (state.isOwner && state.editMode) ? `
+    <div class="edit-controls">
+      <button class="btn sm" type="button" data-action="edit" data-day="${dayId}" data-idx="${idx}">Изм.</button>
+      <button class="btn sm" type="button" data-action="toggle-cancel" data-day="${dayId}" data-idx="${idx}">${lesson.cancelled ? "Вернуть" : "Отменить"}</button>
+      <button class="btn sm danger" type="button" data-action="delete" data-day="${dayId}" data-idx="${idx}">✕</button>
+    </div>
+  ` : "";
+
+  return `
+    <div class="lesson-item ${cancelClass} ${matchClass}">
+      <div class="time-col">
+        <span class="lesson-num">${numLabel}</span>
+        <span class="time-range">${escapeHtml(lesson.start)}</span>
+        <span class="time-end">до ${escapeHtml(lesson.end)}</span>
+      </div>
+      <div class="info-col">
+        <div class="subject-row">
+          <div class="subject-left">
+            <span class="subject-name ${strikeClass}">${highlight(lesson.subject, q)}</span>
+            ${lesson.cancelled ? `<span class="cancel-badge">Отменено</span>` : ""}
+          </div>
+          ${editButtonsHtml}
+        </div>
+        ${bodyHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderDayCard(dayObj, lessons, q) {
+  const activeCount = lessons.filter(l => !l.cancelled).length;
+  const addBtnHtml = (state.isOwner && state.editMode) ? `
+    <button class="btn sm primary" type="button" data-action="add" data-day="${dayObj.id}">+ Урок</button>
+  ` : "";
+
+  return `
+    <section class="day-card">
+      <div class="day-header">
+        <h2 class="day-title">${dayObj.name}, ${dayObj.date} · ${state.cls}</h2>
+        <div class="day-header-right">
+          <span class="lesson-count">${activeCount} ${declLessons(activeCount)}</span>
+          ${addBtnHtml}
+        </div>
+      </div>
+      <div class="lesson-list">
+        ${lessons.map((l, i) => renderLesson(l, i, dayObj.id, q)).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function render() {
+  applyTheme();
+  updateOwnerUi();
+  renderClassBar();
+  renderDayTabs();
+
+  document.getElementById("modeDayBtn").classList.toggle("active", state.mode === "day");
+  document.getElementById("modeWeekBtn").classList.toggle("active", state.mode === "week");
+
+  const q = state.search.trim();
+  document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
+
+  const container = document.getElementById("scheduleContainer");
+  const classData = state.schedule[state.cls] || {};
+
+  if (state.mode === "day") {
+    const dayObj = DAYS.find(d => d.id === state.day) || DAYS[0];
+    const lessons = classData[dayObj.id] || [];
+    container.innerHTML = renderDayCard(dayObj, lessons, q);
+  } else {
+    const cards = DAYS.map(d => renderDayCard(d, classData[d.id] || [], q)).join("");
+    container.innerHTML = `<div class="week-grid">${cards}</div>`;
+  }
+}
+
+// PIN modal
+const pinModal = document.getElementById("pinModal");
+const pinInput = document.getElementById("pinInput");
+
+function openPinModal() {
+  if (state.isOwner) {
+    showToast("Вы уже вошли как владелец");
+    return;
+  }
+  pinInput.value = "";
+  pinModal.classList.add("open");
+  pinInput.focus();
+}
+
+function closePinModal() {
+  pinModal.classList.remove("open");
+}
+
+document.getElementById("closePinModal").addEventListener("click", closePinModal);
+document.getElementById("cancelPinBtn").addEventListener("click", closePinModal);
+pinModal.addEventListener("click", e => {
+  if (e.target === pinModal) closePinModal();
+});
+
+document.getElementById("pinForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (pinInput.value.trim() === OWNER_PIN) {
+    state.isOwner = true;
+    state.editMode = true;
+    sessionStorage.setItem(OWNER_SESSION_KEY, "1");
+    closePinModal();
+    render();
+    showToast("Вход владельца выполнен");
+  } else {
+    showToast("Неверный PIN-код");
+    pinInput.select();
+  }
+});
+
+function handleSecretTrigger() {
+  state.secretClicks += 1;
+  clearTimeout(state.secretTimer);
+  state.secretTimer = setTimeout(() => { state.secretClicks = 0; }, 1600);
+  if (state.secretClicks >= 5) {
+    state.secretClicks = 0;
+    openPinModal();
+  }
+}
+
+document.getElementById("siteTitle").addEventListener("click", handleSecretTrigger);
+document.getElementById("siteFooter").addEventListener("click", handleSecretTrigger);
+
+document.getElementById("lockOwnerBtn").addEventListener("click", () => {
+  state.isOwner = false;
+  state.editMode = false;
+  sessionStorage.removeItem(OWNER_SESSION_KEY);
+  render();
+  showToast("Режим владельца закрыт");
+});
+
+document.getElementById("editModeBtn").addEventListener("click", () => {
+  if (!state.isOwner) return;
+  state.editMode = !state.editMode;
+  render();
+});
+
+// Lesson edit / add modal
+const lessonModal = document.getElementById("lessonModal");
+const fSplit = document.getElementById("fSplit");
+
+function toggleSplitFields() {
+  const isGroups = fSplit.value === "groups";
+  document.getElementById("singleTeacherWrap").style.display = isGroups ? "none" : "flex";
+  document.getElementById("singleRoomWrap").style.display = isGroups ? "none" : "flex";
+  document.getElementById("groupsWrap").style.display = isGroups ? "flex" : "none";
+}
+
+fSplit.addEventListener("change", toggleSplitFields);
+
+function openLessonModal(dayId, idx = null) {
+  if (!state.isOwner) return;
+  state.modalDay = dayId;
+  state.modalIndex = idx;
+  const list = state.schedule[state.cls][dayId] || [];
+  const item = idx !== null ? list[idx] : null;
+
+  document.getElementById("lessonModalTitle").textContent =
+    item ? `Изменить урок (${state.cls}, ${dayId.toUpperCase()})` : `Добавить урок (${state.cls}, ${dayId.toUpperCase()})`;
+
+  document.getElementById("fNum").value = item && item.num !== null && item.num !== undefined ? item.num : "";
+  document.getElementById("fStart").value = item ? item.start : "13:20";
+  document.getElementById("fEnd").value = item ? item.end : "14:00";
+  document.getElementById("fSubject").value = item ? item.subject : "";
+  document.getElementById("fCancelled").checked = Boolean(item && item.cancelled);
+
+  const hasGroups = Boolean(item && Array.isArray(item.groups) && item.groups.length > 0);
+  fSplit.value = hasGroups ? "groups" : "single";
+  toggleSplitFields();
+
+  if (hasGroups) {
+    const g1 = item.groups[0] || { g: "Группа 1", teacher: "", room: "" };
+    const g2 = item.groups[1] || { g: "Группа 2", teacher: "", room: "" };
+    document.getElementById("g1Label").value = g1.g || "Группа 1";
+    document.getElementById("g1Teacher").value = g1.teacher || "";
+    document.getElementById("g1Room").value = g1.room || "";
+    document.getElementById("g2Label").value = g2.g || "Группа 2";
+    document.getElementById("g2Teacher").value = g2.teacher || "";
+    document.getElementById("g2Room").value = g2.room || "";
+  } else {
+    document.getElementById("fTeacher").value = item ? (item.teacher || "") : "";
+    document.getElementById("fRoom").value = item ? (item.room || "") : "";
+    document.getElementById("g1Label").value = "Группа 1";
+    document.getElementById("g1Teacher").value = "";
+    document.getElementById("g1Room").value = "";
+    document.getElementById("g2Label").value = "Группа 2";
+    document.getElementById("g2Teacher").value = "";
+    document.getElementById("g2Room").value = "";
+  }
+
+  lessonModal.classList.add("open");
+  document.getElementById("fSubject").focus();
+}
+
+function closeLessonModal() {
+  lessonModal.classList.remove("open");
+}
+
+document.getElementById("closeLessonModal").addEventListener("click", closeLessonModal);
+document.getElementById("cancelLessonBtn").addEventListener("click", closeLessonModal);
+lessonModal.addEventListener("click", e => {
+  if (e.target === lessonModal) closeLessonModal();
+});
+
+document.getElementById("lessonForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!state.isOwner) return;
+
+  const numRaw = document.getElementById("fNum").value.trim();
+  const numVal = numRaw === "" ? null : Number(numRaw);
+  const startVal = document.getElementById("fStart").value.trim();
+  const endVal = document.getElementById("fEnd").value.trim();
+  const subjectVal = document.getElementById("fSubject").value.trim();
+  const cancelledVal = document.getElementById("fCancelled").checked;
+
+  const newLesson = {
+    num: Number.isNaN(numVal) ? null : numVal,
+    start: startVal,
+    end: endVal,
+    subject: subjectVal
+  };
+
+  if (fSplit.value === "groups") {
+    newLesson.groups = [
+      {
+        g: document.getElementById("g1Label").value.trim() || "Группа 1",
+        teacher: document.getElementById("g1Teacher").value.trim(),
+        room: document.getElementById("g1Room").value.trim()
+      },
+      {
+        g: document.getElementById("g2Label").value.trim() || "Группа 2",
+        teacher: document.getElementById("g2Teacher").value.trim(),
+        room: document.getElementById("g2Room").value.trim()
+      }
+    ];
+  } else {
+    newLesson.teacher = document.getElementById("fTeacher").value.trim();
+    newLesson.room = document.getElementById("fRoom").value.trim();
+  }
+
+  if (cancelledVal) {
+    newLesson.cancelled = true;
+  }
+
+  if (!state.schedule[state.cls]) state.schedule[state.cls] = {};
+  if (!state.schedule[state.cls][state.modalDay]) state.schedule[state.cls][state.modalDay] = [];
+
+  const arr = state.schedule[state.cls][state.modalDay];
+  if (state.modalIndex !== null && state.modalIndex !== undefined) {
+    arr[state.modalIndex] = newLesson;
+  } else {
+    arr.push(newLesson);
+  }
+
+  persistSchedule();
+  closeLessonModal();
+  render();
+  showToast("Урок сохранён");
+});
+
+document.getElementById("scheduleContainer").addEventListener("click", e => {
+  if (!state.isOwner) return;
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const dayId = btn.dataset.day;
+  const idx = btn.dataset.idx !== undefined ? Number(btn.dataset.idx) : null;
+  const arr = (state.schedule[state.cls] && state.schedule[state.cls][dayId]) || [];
+
+  if (action === "add") {
+    openLessonModal(dayId, null);
+  } else if (action === "edit") {
+    openLessonModal(dayId, idx);
+  } else if (action === "toggle-cancel") {
+    if (arr[idx]) {
+      arr[idx].cancelled = !arr[idx].cancelled;
+      persistSchedule();
+      render();
+      showToast(arr[idx].cancelled ? "Помечено как отменённое" : "Урок восстановлен");
+    }
+  } else if (action === "delete") {
+    if (arr[idx]) {
+      arr.splice(idx, 1);
+      persistSchedule();
+      render();
+      showToast("Урок удалён");
+    }
+  }
+});
+
+// Export / Import / DEFAULT_SCHEDULE code modal
+const ioModal = document.getElementById("ioModal");
+const ioTextarea = document.getElementById("ioTextarea");
+const ioHint = document.getElementById("ioHint");
+const applyJsonBtn = document.getElementById("applyJsonBtn");
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  if (!state.isOwner) return;
+  state.ioMode = "json";
+  document.getElementById("ioModalTitle").textContent = "Экспорт / Импорт JSON";
+  ioHint.textContent = "Скопируйте JSON для резервной копии или вставьте готовый JSON и нажмите «Загрузить JSON».";
+  ioTextarea.value = JSON.stringify(state.schedule, null, 2);
+  applyJsonBtn.style.display = "inline-flex";
+  ioModal.classList.add("open");
+});
+
+document.getElementById("copyDefaultCodeBtn").addEventListener("click", () => {
+  if (!state.isOwner) return;
+  state.ioMode = "code";
+  document.getElementById("ioModalTitle").textContent = "Блок DEFAULT_SCHEDULE для index.html";
+  ioHint.textContent = "Вставьте этот блок вместо старого `const DEFAULT_SCHEDULE = ...;` в index.html на GitHub, чтобы все посетители видели ваши правки.";
+  ioTextarea.value = "const DEFAULT_SCHEDULE = " + JSON.stringify(state.schedule, null, 2) + ";";
+  applyJsonBtn.style.display = "none";
+  ioModal.classList.add("open");
+});
+
+document.getElementById("closeIoModal").addEventListener("click", () => ioModal.classList.remove("open"));
+ioModal.addEventListener("click", e => {
+  if (e.target === ioModal) ioModal.classList.remove("open");
+});
+
+document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(ioTextarea.value);
+    showToast("Скопировано в буфер обмена");
+  } catch (e) {
+    ioTextarea.select();
+    document.execCommand("copy");
+    showToast("Выделено и скопировано");
+  }
+});
+
+applyJsonBtn.addEventListener("click", () => {
+  if (!state.isOwner || state.ioMode !== "json") return;
+  try {
+    const parsed = JSON.parse(ioTextarea.value);
+    if (!parsed || typeof parsed !== "object" || !parsed["6А"]) {
+      showToast("Неверный формат JSON расписания");
+      return;
+    }
+    state.schedule = parsed;
+    persistSchedule();
+    ioModal.classList.remove("open");
+    render();
+    showToast("Расписание загружено");
+  } catch (err) {
+    showToast("Ошибка синтаксиса JSON");
+  }
+});
+
+document.getElementById("resetClassBtn").addEventListener("click", () => {
+  if (!state.isOwner) return;
+  state.schedule[state.cls] = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE[state.cls]));
+  persistSchedule();
+  render();
+  showToast(`Расписание ${state.cls} сброшено к базовому`);
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("l102_6_theme", state.theme);
+  applyTheme();
+});
+
+document.getElementById("modeDayBtn").addEventListener("click", () => {
+  state.mode = "day";
+  localStorage.setItem("l102_6_mode", "day");
+  render();
+});
+
+document.getElementById("modeWeekBtn").addEventListener("click", () => {
+  state.mode = "week";
+  localStorage.setItem("l102_6_mode", "week");
+  render();
+});
+
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", () => {
+  state.search = searchInput.value;
+  render();
+});
+
+document.getElementById("clearSearchBtn").addEventListener("click", () => {
+  state.search = "";
+  searchInput.value = "";
+  render();
+  searchInput.focus();
+});
+
+if (window.location.hash === "#admin" && !state.isOwner) {
+  setTimeout(openPinModal, 120);
+}
+
+render();
+</script>
+</body>
+</html>
