@@ -1594,7 +1594,7 @@ function escapeHtml(str) {
 function highlight(text, query) {
   const safe = escapeHtml(text);
   if (!query) return safe;
-  const escapedQuery = query.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp(`(${escapedQuery})`, "gi");
   return safe.replace(re, "<mark>$1</mark>");
 }
