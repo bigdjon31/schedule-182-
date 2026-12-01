@@ -709,7 +709,8 @@
         <span id="statusText">Режим редактирования активен</span>
       </div>
       <div class="owner-buttons">
-        <button class="btn sm primary" id="downloadUpdatedHtmlBtn" type="button">💾 Скачать обновлённый HTML (для всех)</button>
+        <button class="btn sm primary" id="copyShareLinkBtn" type="button">🔗 Копировать ссылку с правками (для всех)</button>
+        <button class="btn sm primary" id="downloadUpdatedHtmlBtn" type="button">💾 Скачать готовый HTML</button>
         <button class="btn sm" id="copyDefaultCodeBtn" type="button">📋 Копировать DEFAULT_SCHEDULE</button>
         <button class="btn sm" id="exportJsonBtn" type="button">📤 Экспорт / Импорт JSON</button>
         <button class="btn sm danger" id="resetClassBtn" type="button">↺ Сбросить класс</button>
@@ -2316,7 +2317,31 @@
   let titleTapCount = 0;
   let titleTapTimer = null;
 
+  function decodeScheduleFromHash() {
+    try {
+      const h = window.location.hash || "";
+      const match = h.match(/sched=([^&]+)/);
+      if (!match || !match[1]) return null;
+      const jsonStr = decodeURIComponent(escape(atob(match[1])));
+      const parsed = JSON.parse(jsonStr);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function encodeScheduleToHash(schedObj) {
+    const jsonStr = JSON.stringify(schedObj);
+    const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    return "#sched=" + encodeURIComponent(b64);
+  }
+
   function loadSchedule() {
+    const fromHash = decodeScheduleFromHash();
+    if (fromHash) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fromHash)); } catch (_) {}
+      return fromHash;
+    }
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
@@ -2931,6 +2956,27 @@
         showToast("JSON применён и сохранён");
       } catch (_) {
         showToast("Ошибка в формате JSON");
+      }
+    });
+
+    document.getElementById("copyShareLinkBtn").addEventListener("click", async () => {
+      try {
+        const hashPart = encodeScheduleToHash(state.schedule);
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = baseUrl + hashPart;
+        try {
+          history.replaceState(null, "", hashPart);
+        } catch (_) {
+          window.location.hash = hashPart;
+        }
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Ссылка с твоими изменениями скопирована — отправь её всем");
+      } catch (_) {
+        const hashPart = encodeScheduleToHash(state.schedule);
+        const shareUrl = window.location.href.split("#")[0] + hashPart;
+        document.getElementById("jsonTextarea").value = shareUrl;
+        document.getElementById("jsonModal").classList.add("open");
+        showToast("Скопируйте ссылку из окна ниже");
       }
     });
 
