@@ -873,7 +873,7 @@
 <script>
 (function() {
   const ACCESS_CODE = "1102";
-  const STORAGE_KEY = "lyceum102_6th_schedule_v1";
+  const STORAGE_KEY = "lyceum102_6th_schedule_v2";
   const THEME_KEY = "lyceum102_6th_theme_v1";
 
   const CLASSES = ["6А", "6Б", "6В", "6Г", "6Д", "6Е", "6Ж", "6З", "6И", "6К"];
@@ -885,23 +885,28 @@
     { key: "fri", name: "Пятница", short: "Пт", date: "4 дек" }
   ];
 
-  const DEFAULT_LESSONS_TEMPLATE = [
-    { num: 0, start: "12:30", end: "13:10", subject: "Разговоры о важном", teacher: "Классный руководитель", room: "204", cancelled: false },
-    { num: 1, start: "13:20", end: "14:00", subject: "Математика", teacher: "Смирнова Е.А.", room: "212", cancelled: false },
-    { num: 2, start: "14:15", end: "14:55", subject: "Русский язык", teacher: "Волкова О.В.", room: "208", cancelled: false },
-    {
-      num: 3,
-      start: "15:10",
-      end: "15:50",
-      subject: "Английский язык",
-      cancelled: false,
-      groups: [
-        { label: "Группа 1", teacher: "Морозова А.С.", room: "305" },
-        { label: "Группа 2", teacher: "Соколова Н.П.", room: "307" }
-      ]
-    },
-    { num: 4, start: "16:00", end: "16:40", subject: "История", teacher: "Лебедев Д.М.", room: "114", cancelled: false },
-    { num: 5, start: "16:50", end: "17:30", subject: "Физкультура", teacher: "Орлов К.В.", room: "Спортзал", cancelled: false }
+  // Разнообразное базовое расписание по параллели 6 классов (6А–6К),
+  // чтобы у классов не дублировались одинаковые уроки во все дни.
+  const SUBJECT_POOL = [
+    { subject: "Математика", teacher: "Смирнова Е.А.", room: "212" },
+    { subject: "Русский язык", teacher: "Волкова О.В.", room: "208" },
+    { subject: "Литература", teacher: "Волкова О.В.", room: "208" },
+    { subject: "История", teacher: "Лебедев Д.М.", room: "114" },
+    { subject: "География", teacher: "Козлова Т.Н.", room: "310" },
+    { subject: "Биология", teacher: "Новикова И.В.", room: "302" },
+    { subject: "Обществознание", teacher: "Лебедев Д.М.", room: "114" },
+    { subject: "Физкультура", teacher: "Орлов К.В.", room: "Спортзал" },
+    { subject: "ИЗО", teacher: "Громова Л.П.", room: "106" },
+    { subject: "Музыка", teacher: "Белова Н.А.", room: "108" }
+  ];
+
+  const TIME_SLOTS = [
+    { num: 0, start: "12:30", end: "13:10" },
+    { num: 1, start: "13:20", end: "14:00" },
+    { num: 2, start: "14:15", end: "14:55" },
+    { num: 3, start: "15:10", end: "15:50" },
+    { num: 4, start: "16:00", end: "16:40" },
+    { num: 5, start: "16:50", end: "17:30" }
   ];
 
   function buildDefaultSchedule() {
@@ -909,18 +914,54 @@
     CLASSES.forEach((cls, cIdx) => {
       data[cls] = {};
       DAYS.forEach((day, dIdx) => {
-        data[cls][day.key] = DEFAULT_LESSONS_TEMPLATE.map((item, lIdx) => {
-          const copy = JSON.parse(JSON.stringify(item));
-          if (copy.num === 1 && (cIdx + dIdx) % 3 === 1) {
-            copy.subject = "Математика";
-            copy.room = String(210 + ((cIdx + dIdx) % 15));
+        const lessons = [];
+        TIME_SLOTS.forEach((slot, sIdx) => {
+          if (slot.num === 0) {
+            if (dIdx === 0) {
+              lessons.push({
+                num: 0,
+                start: slot.start,
+                end: slot.end,
+                subject: "Разговоры о важном",
+                teacher: "Классный руководитель",
+                room: String(201 + cIdx),
+                cancelled: false
+              });
+            }
+            return;
           }
-          if (copy.num === 4 && dIdx === 2) {
-            copy.subject = "География";
-            copy.room = String(110 + ((cIdx + lIdx) % 12));
+
+          if ((dIdx + cIdx + sIdx) % 4 === 2) {
+            lessons.push({
+              num: slot.num,
+              start: slot.start,
+              end: slot.end,
+              subject: "Английский язык",
+              cancelled: false,
+              groups: [
+                { label: "Группа 1", teacher: "Морозова А.С.", room: String(301 + (cIdx % 4)) },
+                { label: "Группа 2", teacher: "Соколова Н.П.", room: String(305 + (dIdx % 4)) }
+              ]
+            });
+            return;
           }
-          return copy;
+
+          const pick = SUBJECT_POOL[(cIdx * 5 + dIdx * 3 + sIdx) % SUBJECT_POOL.length];
+          const roomNum = pick.room === "Спортзал"
+            ? "Спортзал"
+            : String((Number(pick.room) || 200) + ((cIdx + dIdx) % 6));
+
+          lessons.push({
+            num: slot.num,
+            start: slot.start,
+            end: slot.end,
+            subject: pick.subject,
+            teacher: pick.teacher,
+            room: roomNum,
+            cancelled: false
+          });
         });
+        data[cls][day.key] = lessons;
       });
     });
     return data;
