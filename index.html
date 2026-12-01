@@ -873,7 +873,7 @@
 <script>
 (function() {
   const ACCESS_CODE = "1102";
-  const STORAGE_KEY = "lyceum102_6th_schedule_v2";
+  const STORAGE_KEY = "lyceum102_6th_schedule_v3";
   const THEME_KEY = "lyceum102_6th_theme_v1";
 
   const CLASSES = ["6А", "6Б", "6В", "6Г", "6Д", "6Е", "6Ж", "6З", "6И", "6К"];
@@ -885,89 +885,3517 @@
     { key: "fri", name: "Пятница", short: "Пт", date: "4 дек" }
   ];
 
-  // Разнообразное базовое расписание по параллели 6 классов (6А–6К),
-  // чтобы у классов не дублировались одинаковые уроки во все дни.
-  const SUBJECT_POOL = [
-    { subject: "Математика", teacher: "Смирнова Е.А.", room: "212" },
-    { subject: "Русский язык", teacher: "Волкова О.В.", room: "208" },
-    { subject: "Литература", teacher: "Волкова О.В.", room: "208" },
-    { subject: "История", teacher: "Лебедев Д.М.", room: "114" },
-    { subject: "География", teacher: "Козлова Т.Н.", room: "310" },
-    { subject: "Биология", teacher: "Новикова И.В.", room: "302" },
-    { subject: "Обществознание", teacher: "Лебедев Д.М.", room: "114" },
-    { subject: "Физкультура", teacher: "Орлов К.В.", room: "Спортзал" },
-    { subject: "ИЗО", teacher: "Громова Л.П.", room: "106" },
-    { subject: "Музыка", teacher: "Белова Н.А.", room: "108" }
-  ];
-
-  const TIME_SLOTS = [
-    { num: 0, start: "12:30", end: "13:10" },
-    { num: 1, start: "13:20", end: "14:00" },
-    { num: 2, start: "14:15", end: "14:55" },
-    { num: 3, start: "15:10", end: "15:50" },
-    { num: 4, start: "16:00", end: "16:40" },
-    { num: 5, start: "16:50", end: "17:30" }
-  ];
-
-  function buildDefaultSchedule() {
-    const data = {};
-    CLASSES.forEach((cls, cIdx) => {
-      data[cls] = {};
-      DAYS.forEach((day, dIdx) => {
-        const lessons = [];
-        TIME_SLOTS.forEach((slot, sIdx) => {
-          if (slot.num === 0) {
-            if (dIdx === 0) {
-              lessons.push({
-                num: 0,
-                start: slot.start,
-                end: slot.end,
-                subject: "Разговоры о важном",
-                teacher: "Классный руководитель",
-                room: String(201 + cIdx),
-                cancelled: false
-              });
-            }
-            return;
+  const DEFAULT_SCHEDULE = {
+  "6А": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Николаева Т.В.",
+            "room": "120"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
           }
-
-          if ((dIdx + cIdx + sIdx) % 4 === 2) {
-            lessons.push({
-              num: slot.num,
-              start: slot.start,
-              end: slot.end,
-              subject: "Английский язык",
-              cancelled: false,
-              groups: [
-                { label: "Группа 1", teacher: "Морозова А.С.", room: String(301 + (cIdx % 4)) },
-                { label: "Группа 2", teacher: "Соколова Н.П.", room: String(305 + (dIdx % 4)) }
-              ]
-            });
-            return;
+        ]
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Литература",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Николаева Т.В.",
+            "room": "120"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
           }
-
-          const pick = SUBJECT_POOL[(cIdx * 5 + dIdx * 3 + sIdx) % SUBJECT_POOL.length];
-          const roomNum = pick.room === "Спортзал"
-            ? "Спортзал"
-            : String((Number(pick.room) || 200) + ((cIdx + dIdx) % 6));
-
-          lessons.push({
-            num: slot.num,
-            start: slot.start,
-            end: slot.end,
-            subject: pick.subject,
-            teacher: pick.teacher,
-            room: roomNum,
-            cancelled: false
-          });
-        });
-        data[cls][day.key] = lessons;
-      });
-    });
-    return data;
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "БСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Николаева Т.В.",
+            "room": "120"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Литература",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Музыка",
+        "teacher": "Макашова О.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      }
+    ]
+  },
+  "6Б": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Баландина И.А.",
+        "room": "305",
+        "cancelled": true
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "305"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Барабанова Е.М.",
+            "room": "305"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Литература",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Эволюц.экология",
+        "teacher": "Шаталова М.А.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Информатика",
+        "teacher": "Тренина Е.В.",
+        "room": "205",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Баландина И.А.",
+            "room": "302"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Баландина И.А.",
+            "room": "302"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Баландина И.А.",
+        "room": "305",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Музыка",
+        "teacher": "Макашова О.А.",
+        "room": "108",
+        "cancelled": false
+      }
+    ]
+  },
+  "6В": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Шаталова М.А.",
+        "room": "334",
+        "cancelled": true
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Романова М.И.",
+            "room": "111"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Романова М.И.",
+            "room": "111"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Разговоры о Важном",
+        "teacher": "Шаталова М.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Романова М.И.",
+            "room": "121"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Романова М.И.",
+            "room": "121"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "История",
+        "teacher": "Фахрутдинова В.М.",
+        "room": "111",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Фахрутдинова В.М.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Шаталова М.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Фахрутдинова В.М.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "310",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      }
+    ]
+  },
+  "6Г": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Музыка",
+        "teacher": "Макашова О.А.",
+        "room": "108",
+        "cancelled": true
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Разговоры о Важном",
+        "teacher": "Сыраева А.З.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Литература",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "105"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "История",
+        "teacher": "Фахрутдинова В.М.",
+        "room": "111",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Фахрутдинова В.М.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "МГЗ",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Фахрутдинова В.М.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Сыраева А.З.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "109",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "БСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Левшина Е.А.",
+        "room": "216",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "311",
+        "cancelled": false
+      }
+    ]
+  },
+  "6Д": {
+    "mon": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "МГЗ",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Брусинская Л.Д.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "305",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Ноздрина О.В.",
+            "room": "302"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "302"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панкова Л.А.",
+        "room": "310",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Панкова Л.А.",
+        "room": "310",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Ильдутов Е.А.",
+        "room": "108",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панкова Л.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Панкова Л.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Музыка",
+        "teacher": "Балабанова Н.А.",
+        "room": "108",
+        "cancelled": true
+      }
+    ],
+    "wed": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "Математика",
+        "teacher": "Садурова М.А.",
+        "room": "313",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панкова Л.А.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Панкова Л.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "МГЗ",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Брусинская Л.Д.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Брусинская Л.Д.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Брусинская Л.Д.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Панкова Л.А.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Садурова М.А.",
+        "room": "214",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "302",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Садурова М.А.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Садурова М.А.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панкова Л.А.",
+        "room": "313",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Панкова Л.А.",
+        "room": "313",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Мангушева И.М.",
+        "room": "106",
+        "cancelled": false
+      }
+    ]
+  },
+  "6Е": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Музыка",
+        "teacher": "Каленкова Д.М.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "203",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Брусинская Л.Д.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Брусинская Л.Д.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "БСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "305",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Мангушева И.М.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "312",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "БСЗ",
+        "cancelled": false
+      }
+    ]
+  },
+  "6Ж": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Губанова В.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "120"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Музыка",
+        "teacher": "Каленкова Д.М.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "МГЗ",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Брусинская Л.Д.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Брусинская Л.Д.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "109",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Мангушева И.М.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Литература",
+        "teacher": "Губанова В.А.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Математика",
+        "teacher": "Гаранина А.С.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "История",
+        "teacher": "Мангушева И.М.",
+        "room": "111",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "МГЗ",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "111",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      }
+    ]
+  },
+  "6З": {
+    "mon": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Ноздрина О.В.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "БСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": true
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Николаева Т.В.",
+            "room": "120"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Физ-ра",
+        "teacher": "Сыраева А.З.",
+        "room": "МГЗ",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "208",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Николаева Т.В.",
+            "room": "120"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Ноздрина О.В.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Кондрашкин Б.В.",
+            "room": "103"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Литература",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Воронина Н.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Николаева Т.В.",
+            "room": "120"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Краснова М.С.",
+        "room": "212",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      }
+    ]
+  },
+  "6И": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "БСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": null,
+        "start": "12:30",
+        "end": "13:10",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Литература",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Информатика",
+        "teacher": "Тренина Е.В.",
+        "room": "203",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Ноздрина О.В.",
+            "room": "316"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Фролова Е.Ю.",
+            "room": "206"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "ВД ИИ",
+        "teacher": "Шебалин А.С.",
+        "room": "205",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Шебалин А.С.",
+            "room": "104"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Шебалин А.С.",
+            "room": "104"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "История",
+        "teacher": "Кондрашкина Л.Р.",
+        "room": "106",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Литература",
+        "teacher": "Панина Т.С.",
+        "room": "213",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "311",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Музыка",
+        "teacher": "Макашова О.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Математика",
+        "teacher": "Буздина С.А.",
+        "room": "309",
+        "cancelled": false
+      }
+    ]
+  },
+  "6К": {
+    "mon": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Разговоры о Важном",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "История",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Романова М.И.",
+            "room": "121"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Мир. Общество. Человек.",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "МСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Литература",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      }
+    ],
+    "tue": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "205",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Труд (технол)",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Дубова О.А.",
+            "room": "102"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Чернышова Л.В.",
+            "room": "105"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Биология",
+        "teacher": "Печенкина К.А.",
+        "room": "306",
+        "cancelled": false
+      },
+      {
+        "num": 7,
+        "start": "18:20",
+        "end": "19:00",
+        "subject": "Введение в естествознание",
+        "teacher": "Шаталова М.А.",
+        "room": "111",
+        "cancelled": false
+      }
+    ],
+    "wed": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "208",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Литература",
+        "teacher": "Губанова В.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "317"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Романова М.И.",
+            "room": "121"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      }
+    ],
+    "thu": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "Англ.язык",
+        "cancelled": false,
+        "groups": [
+          {
+            "label": "Группа 1",
+            "teacher": "Барабанова Е.М.",
+            "room": "305"
+          },
+          {
+            "label": "Группа 2",
+            "teacher": "Романова М.И.",
+            "room": "121"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "315",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Россия - мои горизонты",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Русский язык",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "Физ-ра",
+        "teacher": "Ведмецкая Е.Ю.",
+        "room": "БСЗ",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "Литература",
+        "teacher": "Губанова В.А.",
+        "room": "215",
+        "cancelled": false
+      }
+    ],
+    "fri": [
+      {
+        "num": 1,
+        "start": "13:20",
+        "end": "14:00",
+        "subject": "География",
+        "teacher": "Шаталова М.А.",
+        "room": "209",
+        "cancelled": false
+      },
+      {
+        "num": 2,
+        "start": "14:10",
+        "end": "14:50",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "305",
+        "cancelled": false
+      },
+      {
+        "num": 3,
+        "start": "15:00",
+        "end": "15:40",
+        "subject": "Математика",
+        "teacher": "Корогодина Д.В.",
+        "room": "310",
+        "cancelled": false
+      },
+      {
+        "num": 4,
+        "start": "15:50",
+        "end": "16:30",
+        "subject": "Музыка",
+        "teacher": "Макашова О.А.",
+        "room": "108",
+        "cancelled": false
+      },
+      {
+        "num": 5,
+        "start": "16:40",
+        "end": "17:20",
+        "subject": "История",
+        "teacher": "Нюкина М.П.",
+        "room": "110",
+        "cancelled": false
+      },
+      {
+        "num": 6,
+        "start": "17:30",
+        "end": "18:10",
+        "subject": "ИЗО",
+        "teacher": "Пчелкина Ю.С.",
+        "room": "109",
+        "cancelled": false
+      }
+    ]
   }
-
-  const DEFAULT_SCHEDULE = buildDefaultSchedule();
+};
 
   let state = {
     schedule: loadSchedule(),
